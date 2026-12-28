@@ -17,11 +17,132 @@
   font-display: swap;
   unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE10-FE4F, U+FF01-FFEF;
 }
+/* Keep individual name changes and new headlines from fetching a whole CJK font. */
 @font-face {
   font-family: "MP Song SC";
-  src: url("./fonts/noto-serif-sc-chinese-simplified-300-normal.woff2") format("woff2");
+  src: url("./fonts/song-sc-3000.woff2") format("woff2");
   font-display: swap;
-  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE10-FE4F, U+FF01-FFEF;
+  unicode-range: U+3000-4EB3;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-4eb5.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+4EB5-51FD;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-51ff.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+51FF-54D2;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-54d4.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+54D4-58DE;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-58e4.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+58E4-5C6C;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-5c6f.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+5C6F-6068;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-6069.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+6069-63E1;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-63e3.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+63E3-67B7;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-67b8.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+67B8-6C68;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-6c69.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+6C69-7011;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-701a.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+701A-751A;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-751c.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+751C-7984;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-7985.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+7985-7ECA;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-7ecb.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+7ECB-8258;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-8266.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+8266-8700;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-8702.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+8702-8C29;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-8c2a.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+8C2A-904B;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-904d.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+904D-9537;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-9539.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+9539-9975;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-9976.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+9976-FF3D;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/song-sc-ff3e.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+FF3E-FFE5;
 }
 @font-face {
   font-family: "MP Cormorant";

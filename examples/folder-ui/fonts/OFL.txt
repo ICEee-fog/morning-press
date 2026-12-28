@@ -8,7 +8,9 @@ Copyright 2012 Google Inc. All Rights Reserved.
 Morning Press Song Light is a renamed subset of the above Light face.
 It contains the Chinese characters used in the demo and React example.
 It was subset with FontTools and is distributed under the same SIL OFL 1.1.
-The unmodified Simplified Chinese WOFF2 is included for additional text.
+Morning Press Song SC (song-sc-*.woff2) contains other subsets of the same
+Light face, grouped by Unicode range. Each is renamed and distributed
+under the same SIL OFL 1.1.
 
 Cormorant Garamond Regular and Italic, @fontsource/cormorant-garamond 5.3.0
 https://fontsource.org/fonts/cormorant-garamond

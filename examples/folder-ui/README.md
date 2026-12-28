@@ -23,7 +23,7 @@
 - [press-folder.css](press-folder.css)：夜雾与晨雾两套 CSS 变量，全程只驱动 GPU `translate3d` / `scale3d`
 - [fonts/](fonts/) 包含中文宋体、英文衬线体和报头手写体，以及[字体许可](fonts/OFL.txt)。请保留原目录结构，样式表按相对路径载入字体。
 
-手机可能没有安装宋体。演示自带 Noto Serif SC Light，先加载覆盖示例文字的小字库。换名字或载入自己的报纸时，如果出现小字库以外的汉字，浏览器会再加载常用简体字库。两个字库都缺少的生僻字会沿用设备字体。
+手机可能没有安装宋体。演示自带 Noto Serif SC Light，先加载覆盖示例文字的小字库。换名字或载入自己的报纸时，浏览器只下载新汉字对应的字库分片。超出常用字库的生僻字会沿用设备字体。
 
 传入的数据格式直接对齐 `createEdition()` 和 `attachReadingTrail()` 的输出：
 
