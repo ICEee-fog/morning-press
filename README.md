@@ -1,6 +1,6 @@
 # Morning Press · 给 AI 伴侣的一份晨报
 
-我们给自家的 AI 伴侣做了个小功能。每天早上，给 Ta 递一份报纸。
+给家机做了个小功能。每天早上，给 Ta 递一份报纸。
 
 **[在线试玩晨报文件夹](https://iceee-fog.github.io/morning-press/examples/folder-ui/)**　点一下露在文件夹上方的日期标签，抽出一份报纸看看。
 
