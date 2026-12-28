@@ -4,9 +4,11 @@
 
 最近三天的晨报夹在里面，顶部露出三枚错落的彩色索引贴（左 / 中 / 右），点一下就把那一天的报页轻轻抽出来，能看见当天的天气、几条头版标题，以及一颗代表「Ta 翻过这期」的小圆点；再点「翻开全文」，就展开整张细双线报面和安静的「翻阅轨迹」。
 
-## 直接打开看看
+## [在线试玩晨报文件夹](https://iceee-fog.github.io/morning-press/examples/folder-ui/)
 
-不需要装任何依赖，也不用打包，直接用浏览器打开 [index.html](index.html) 就能试玩：
+点上面的链接就能玩。想离线打开，可以[下载 ZIP](https://github.com/ICEee-fog/morning-press/archive/refs/heads/main.zip)，解压后双击 `examples/folder-ui/index.html`。请把 `press-folder.css` 留在它旁边。
+
+[查看 HTML 源码](index.html) · [查看样式](press-folder.css)
 
 - 轻点三枚错落的索引贴，感受报页抽出和文件夹封面微微回弹的手感
 - 顶部可以一键切换 **夜雾（深色）** 和 **晨雾（浅色）** 两套配色
