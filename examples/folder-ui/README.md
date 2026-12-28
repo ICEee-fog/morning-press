@@ -6,7 +6,7 @@
 
 ## [在线试玩晨报文件夹](https://iceee-fog.github.io/morning-press/examples/folder-ui/)
 
-点上面的链接就能玩。想离线打开，可以[下载 ZIP](https://github.com/ICEee-fog/morning-press/archive/refs/heads/main.zip)，解压后双击 `examples/folder-ui/index.html`。请把 `press-folder.css` 留在它旁边。
+点上面的链接就能玩。想离线打开，可以[下载 ZIP](https://github.com/ICEee-fog/morning-press/archive/refs/heads/main.zip)，解压后双击 `examples/folder-ui/index.html`。请把 `press-folder.css` 和 `fonts/` 留在它旁边。
 
 [查看 HTML 源码](index.html) · [查看样式](press-folder.css)
 
@@ -17,10 +17,13 @@
 
 ## 放进你自己的前端
 
-如果你在用 React（Vite / Next.js 等），可以直接拿走两份文件：
+如果你用 React，可以把下面三项放在同一个目录。
 
 - [PressFolder.jsx](PressFolder.jsx)：`PressFolder`（文件夹）与 `BroadsheetModal`（全报面与翻阅轨迹），零业务依赖
 - [press-folder.css](press-folder.css)：夜雾与晨雾两套 CSS 变量，全程只驱动 GPU `translate3d` / `scale3d`
+- [fonts/](fonts/) 包含中文宋体、英文衬线体和报头手写体，以及[字体许可](fonts/OFL.txt)。请保留原目录结构，样式表按相对路径载入字体。
+
+手机可能没有安装宋体。演示自带 Noto Serif SC Light，先加载覆盖示例文字的小字库。换名字或载入自己的报纸时，如果出现小字库以外的汉字，浏览器会再加载常用简体字库。两个字库都缺少的生僻字会沿用设备字体。
 
 传入的数据格式直接对齐 `createEdition()` 和 `attachReadingTrail()` 的输出：
 

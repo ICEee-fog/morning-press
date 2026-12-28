@@ -55,11 +55,11 @@ node cli.mjs --json                  # 给已有的后端用
 它像一只静静放在书桌角的纸质档案夹，最近三天的早报夹在里面，顶部露出三枚错落的彩色索引贴。点一下索引贴，那一天的报页会带着淡淡的纸面光泽轻轻抽出来，封面微微回弹；点「翻开全文」可以看到完整报面、你所在城市的天气，以及悄悄亮起的「`✦ Ta 翻过这篇`」和翻阅轨迹。
 
 - [在线试玩](https://iceee-fog.github.io/morning-press/examples/folder-ui/) · [查看 HTML 源码](examples/folder-ui/index.html)。可以切换**夜雾 / 晨雾**两套配色、改小机名字，或载入 `node cli.mjs --json` 生成的晨报。
-- 想离线玩，可以[下载 ZIP](https://github.com/ICEee-fog/morning-press/archive/refs/heads/main.zip)，解压后双击 `examples/folder-ui/index.html`。保留同一目录下的 `press-folder.css`，页面才会有完整样式。
-- 用 React 的话，可以直接拿走 [PressFolder.jsx](examples/folder-ui/PressFolder.jsx) 和 [press-folder.css](examples/folder-ui/press-folder.css) 放进自己的项目
+- 想离线玩，可以[下载 ZIP](https://github.com/ICEee-fog/morning-press/archive/refs/heads/main.zip)，解压后双击 `examples/folder-ui/index.html`。请把旁边的 `press-folder.css` 和 `fonts/` 一起留着。
+- 用 React 的话，可以复制 [PressFolder.jsx](examples/folder-ui/PressFolder.jsx)、[press-folder.css](examples/folder-ui/press-folder.css) 和 [fonts/](examples/folder-ui/fonts/) 到同一个目录。
 
 > 文件夹层叠卡片抽拉与轻微回弹的交互灵感来自 **@ncdai/wallet**（通过 [@shadcn](https://x.com/shadcn) CLI 安装：`npx shadcn add @ncdai/wallet`），非常感谢原作者的巧思。
 
 ---
 
-[MIT 许可](LICENSE) · Morning Press contributors。新闻和图片归各自的权利人。
+[MIT 许可](LICENSE) · Morning Press contributors。示例字体采用 [SIL Open Font License 1.1](examples/folder-ui/fonts/OFL.txt)。新闻和图片归各自的权利人。

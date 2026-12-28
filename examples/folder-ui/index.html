@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morning Press · 晨报档案文件夹示例</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./press-folder.css">
+<link rel="stylesheet" href="./press-folder.css?v=song-1">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
@@ -683,6 +680,8 @@
   });
 
   document.addEventListener('pointerdown', (e) => {
+    // Collapsing a sheet moves the centered controls before a touch can become a click.
+    if (e.target.closest('.demo-controls')) return;
     if (activeIndex !== null && !modalDate && !folderMount.contains(e.target)) {
       activeIndex = null;
       renderFolder();

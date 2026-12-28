@@ -10,6 +10,36 @@
    全程只驱动 GPU translate3d / scale3d，无实时 SVG 滤镜，移动端与桌面端皆顺滑。
    ========================================================================== */
 
+/* 字体随示例提供，见 fonts/OFL.txt。先用示例字库，遇到额外汉字再加载常用字库。 */
+@font-face {
+  font-family: "Morning Press Song";
+  src: url("./fonts/morning-press-song.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE10-FE4F, U+FF01-FFEF;
+}
+@font-face {
+  font-family: "MP Song SC";
+  src: url("./fonts/noto-serif-sc-chinese-simplified-300-normal.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE10-FE4F, U+FF01-FFEF;
+}
+@font-face {
+  font-family: "MP Cormorant";
+  src: url("./fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "MP Cormorant";
+  src: url("./fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MP Pinyon";
+  src: url("./fonts/pinyon-script-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
 
@@ -67,10 +97,11 @@
   --pf-tab-1: var(--mp-life);
   --pf-tab-2: var(--mp-event);
 
-  --mp-song: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-  --mp-latin: "Cormorant Garamond", "Songti SC", Georgia, serif;
-  --mp-script: "Pinyon Script", "Cormorant Garamond", Georgia, serif;
-  --mp-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --mp-cjk: "Morning Press Song", "MP Song SC";
+  --mp-song: var(--mp-cjk), "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --mp-latin: "MP Cormorant", var(--mp-song);
+  --mp-script: "MP Pinyon", var(--mp-latin);
+  --mp-mono: var(--mp-cjk), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --mp-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --mp-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -142,6 +173,7 @@
    档案文件夹组件（PressFolder）
    ========================================================================== */
 .press-folder-section {
+  font-family: var(--mp-song);
   width: 100%;
   max-width: 410px;
   margin: 0 auto;
@@ -595,6 +627,7 @@
    完整报面与翻阅轨迹（Broadsheet & Reading Trail）
    ========================================================================== */
 .bs-modal-backdrop {
+  font-family: var(--mp-song);
   position: fixed;
   inset: 0;
   z-index: 40;

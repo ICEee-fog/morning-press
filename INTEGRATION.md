@@ -147,7 +147,7 @@ const note = await readInFork(paper, {
 拿到这份数据后，就可以直接喂给 [examples/folder-ui/](examples/folder-ui/) 里的**晨报档案文件夹**前端参考组件：
 
 - 直接用浏览器打开 [examples/folder-ui/index.html](examples/folder-ui/index.html) 预览交互（夜雾 / 晨雾双色系，可载入本地 JSON）
-- 复制 [PressFolder.jsx](examples/folder-ui/PressFolder.jsx) 与 [press-folder.css](examples/folder-ui/press-folder.css) 放进你自己的 React 项目
+- 把 [PressFolder.jsx](examples/folder-ui/PressFolder.jsx)、[press-folder.css](examples/folder-ui/press-folder.css) 和 [fonts/](examples/folder-ui/fonts/) 一起放进你自己的 React 项目，保留字体目录和许可。
 - 文件夹层叠卡片的抽拉交互灵感来自 **@ncdai/wallet**（`npx shadcn add @ncdai/wallet`）
 
 ## 想在本机试试
