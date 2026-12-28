@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Press · 晨报档案文件夹示例</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./press-folder.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: var(--mp-song);
+    color: var(--mp-ink);
+    background:
+      radial-gradient(ellipse at 22% 14%, var(--mp-fog-1), transparent 56%),
+      radial-gradient(ellipse at 82% 84%, var(--mp-fog-2), transparent 54%),
+      linear-gradient(180deg, var(--mp-bg) 0%, var(--mp-bg-deep) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px 40px;
+    gap: 24px;
+    transition: background 320ms var(--mp-ease), color 220ms var(--mp-ease);
+  }
+
+  .demo-shell {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .demo-intro {
+    text-align: center;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .demo-intro h1 {
+    margin: 0;
+    font-family: var(--mp-script);
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.05;
+    color: var(--mp-ink-strong);
+  }
+  .demo-intro p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--mp-mute);
+  }
+
+  .demo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .demo-chip {
+    border: none;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--mp-surface-card);
+    box-shadow: var(--mp-outline-mist);
+    color: var(--mp-ink);
+    font-family: var(--mp-song);
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background var(--mp-dur-fast) var(--mp-ease), transform var(--mp-dur-press) var(--mp-ease);
+  }
+  .demo-chip:hover { background: var(--mp-surface-2); }
+  .demo-chip:active { transform: scale(var(--mp-press-scale)); }
+
+  .demo-name-wrap {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--mp-surface-card);
+    box-shadow: var(--mp-outline-mist);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--mp-mute);
+  }
+  .demo-name-input {
+    width: 58px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--mp-ink-strong);
+    font-family: var(--mp-song);
+    font-size: 12px;
+  }
+
+  .demo-hint {
+    font-size: 11.5px;
+    color: var(--mp-faint);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .demo-credit {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--mp-faint);
+    text-align: center;
+    line-height: 1.65;
+  }
+  .demo-credit code {
+    font-family: var(--mp-mono);
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--mp-well-inline);
+    color: var(--mp-mute);
+  }
+  .demo-credit a {
+    color: var(--mp-mute);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .demo-credit a:hover { color: var(--mp-ink-strong); }
+</style>
+</head>
+<body>
+  <main class="demo-shell">
+    <header class="demo-intro">
+      <h1>Morning Press</h1>
+      <p>放在小机房间里的晨报文件夹。轻点顶边错落的索引贴，把最近三天的早报抽出来翻一翻。</p>
+    </header>
+
+    <div class="demo-controls">
+      <button type="button" class="demo-chip" id="theme-toggle">切换到晨雾</button>
+      <label class="demo-name-wrap">
+        <span>小机名字</span>
+        <input class="demo-name-input" id="companion-name" type="text" value="Ta" maxlength="10" aria-label="小机名字">
+      </label>
+      <label class="demo-chip" style="cursor:pointer;">
+        <span>载入 JSON</span>
+        <input type="file" id="json-picker" accept="application/json,.json" hidden>
+      </label>
+    </div>
+
+    <div id="folder-mount" style="width:100%;"></div>
+
+    <div class="demo-hint" id="demo-status">
+      示例数据来自离线故事：旧车站的夜间图书馆、屋顶望远镜与河岸露天电影。
+    </div>
+
+    <footer class="demo-credit">
+      文件夹卡片抽拉交互灵感来自
+      <a href="https://x.com/shadcn" target="_blank" rel="noopener noreferrer">@shadcn</a>
+      CLI 组件 <code>npx shadcn add @ncdai/wallet</code>
+    </footer>
+  </main>
+
+  <div id="modal-mount"></div>
+
+<script>
+(() => {
+  const WEATHER_GLYPH = { clear: '☀', cloudy: '☁', fog: '≡', rain: '☂', snow: '❄', storm: '⚡' };
+  const WEATHER_EN = { clear: 'Clear', cloudy: 'Cloudy', fog: 'Fog', rain: 'Rain', snow: 'Snow', storm: 'Storm' };
+  const CN_WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const EN_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const SHEET_REST_Y = [-20, -28, -36];
+  const SHEET_PEEK_BOOST = 14;
+  const SHEET_PULL_Y = -186;
+  const SHEET_TUCKED_Y = -8;
+
+  // 三期离线虚构示例（延续 examples/demo.mjs 的旧车站与天文台小世界）
+  let papers = [
+    {
+      id: 'demo-2026-12-28',
+      issue_date: '2026-12-28',
+      weather: { city: '上海', display_name: 'Shanghai', condition: 'clear', label: '晴间少云', temp_c: 9, temp_min_c: 4, temp_max_c: 13, precip_prob_pct: 10 },
+      meta: { curator: 'model' },
+      items: [
+        {
+          source: '示例城报',
+          title: '旧车站开了一家夜间图书馆，站钟仍然准点报时',
+          summary: '停用十二年的老候车厅被改成了通宵阅览室，原来挂在穹顶下的老站钟保留了下来，每逢整点仍会轻响一下。',
+          url: 'https://city.example.org/books',
+          opened: true,
+        },
+        {
+          source: '示例天文台',
+          title: '屋顶望远镜本周五重新开放，夜间可观测月球环形山',
+          summary: '修缮半年的折射望远镜重新向公众开放，晴朗夜里可以预约上天台看环形山和木星的几颗亮卫星。',
+          url: 'https://orbit.example.org/roof',
+          opened: true,
+        },
+        {
+          source: '示例城报',
+          title: '河岸露天电影季公布片单，开幕三场配现场乐队',
+          summary: '今年露天放映选在旧码头草坪，前三个夜晚都请了独立乐队做默片配乐，观众可以自带毯子和热茶。',
+          url: 'https://city.example.org/films',
+          opened: false,
+        },
+      ],
+      readings: [
+        {
+          number: 1,
+          url: 'https://city.example.org/books',
+          basis: 'article_excerpt',
+          note: '候车厅长椅保留了原来的木质靠背，靠窗那排装了暖黄阅读灯；老站钟调低了音量，整点只轻轻敲一声。',
+        },
+      ],
+      reads: [
+        {
+          kind: 'fetch',
+          url: 'https://city.example.org/books',
+          host: 'city.example.org',
+          label: '打开网页',
+          excerpt: '候车厅长椅保留了原来的木质靠背，靠窗那排装了暖黄阅读灯；老站钟调低了音量，整点只轻轻敲一声。',
+          via_agent: false,
+        },
+        {
+          kind: 'search',
+          query: '旧车站夜间图书馆 开放时间 预约',
+          label: '搜索网页',
+          excerpt: '每天傍晚六点开到次日凌晨两点，雨夜会在门口准备免费热姜茶。',
+          via_agent: true,
+        },
+      ],
+      read_count: 1,
+      search_count: 1,
+      agent_count: 1,
+    },
+    {
+      id: 'demo-2026-12-27',
+      issue_date: '2026-12-27',
+      weather: { city: '上海', display_name: 'Shanghai', condition: 'rain', label: '细雨', temp_c: 8, temp_min_c: 6, temp_max_c: 10, precip_prob_pct: 75 },
+      meta: { curator: 'model' },
+      items: [
+        {
+          source: '示例天文台',
+          title: '小小镜片实验室招募周末志愿者，手把手教手工磨镜',
+          summary: '社区镜片工坊开放冬季名额，从粗磨到抛光都提供工具和护目镜，零基础也可以做出一面能看月亮的小镜片。',
+          url: 'https://orbit.example.org/lens',
+          opened: true,
+        },
+        {
+          source: '示例自然志',
+          title: '冬日公园里的松鼠如何记起三个月前埋下的橡果',
+          summary: '研究者跟踪了一批城市灰松鼠，发现它们靠气味与树干地标双重定位，找回率比大家以为的高得多。',
+          url: 'https://nature.example.org/acorns',
+          opened: false,
+        },
+        {
+          source: '示例唱片栏',
+          title: '一家藏在地下室的磁带店重新印制九十年代电影原声',
+          summary: '店主从旧仓库翻出一批母带，限量复刻了三百盘透明蓝壳卡带，附带手写曲目说明。',
+          url: 'https://sound.example.org/tapes',
+          opened: false,
+        },
+      ],
+      reads: [
+        {
+          kind: 'fetch',
+          url: 'https://orbit.example.org/lens',
+          host: 'orbit.example.org',
+          label: '打开网页',
+          excerpt: '每周六下午两小时，第一期一共招十二个人，做完的小镜片可以直接装进纸筒望远镜里带走。',
+          via_agent: false,
+        },
+      ],
+      read_count: 1,
+      search_count: 0,
+      agent_count: 0,
+    },
+    {
+      id: 'demo-2026-12-26',
+      issue_date: '2026-12-26',
+      weather: { city: '上海', display_name: 'Shanghai', condition: 'fog', label: '薄雾', temp_c: 7, temp_min_c: 3, temp_max_c: 11, precip_prob_pct: 20 },
+      meta: { curator: 'feed' },
+      items: [
+        {
+          source: '示例深空简报',
+          title: '飞过木星边缘的探测器传回一张极光长曝光照片',
+          summary: '照片里木星北极泛着极淡的蓝白色光环，团队花了三天拼合出完整弧线。',
+          url: 'https://orbit.example.org/aurora',
+          opened: false,
+        },
+        {
+          source: '示例城报',
+          title: '老街角面包房恢复凌晨五点出炉的红糖核桃卷',
+          summary: '冬天刚起雾时整条街都能闻到黄油和红糖香味，老板说今年多加了一点烤橙皮。',
+          url: 'https://city.example.org/bakery',
+          opened: false,
+        },
+      ],
+      reads: [],
+      read_count: 0,
+      search_count: 0,
+      agent_count: 0,
+    },
+  ];
+
+  let companionName = 'Ta';
+  let activeIndex = null;
+  let peekIndex = null;
+  let squeezeCounter = 0;
+  let modalDate = null;
+
+  const folderMount = document.getElementById('folder-mount');
+  const modalMount = document.getElementById('modal-mount');
+  const statusEl = document.getElementById('demo-status');
+  const themeBtn = document.getElementById('theme-toggle');
+  const nameInput = document.getElementById('companion-name');
+  const jsonPicker = document.getElementById('json-picker');
+
+  function el(tag, attrs = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === 'className') node.className = v;
+      else if (k === 'style' && typeof v === 'object') Object.assign(node.style, v);
+      else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+      else if (v === true) node.setAttribute(k, '');
+      else node.setAttribute(k, String(v));
+    }
+    for (const child of children.flat()) {
+      if (child === undefined || child === null || child === false) continue;
+      node.append(typeof child === 'string' ? document.createTextNode(child) : child);
+    }
+    return node;
+  }
+
+  function safeHttpUrl(raw) {
+    try {
+      const url = new URL(String(raw || ''));
+      return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function parseDateParts(issueDate) {
+    if (!issueDate || !/^\d{4}-\d{2}-\d{2}$/.test(issueDate)) return null;
+    const d = new Date(issueDate + 'T12:00:00Z');
+    if (Number.isNaN(d.getTime())) return null;
+    return { mmdd: issueDate.slice(5), cnWeek: CN_WEEKDAYS[d.getUTCDay()], enWeek: EN_WEEKDAYS[d.getUTCDay()] };
+  }
+
+  function formatWeatherBrief(weather) {
+    if (!weather) return '';
+    const glyph = WEATHER_GLYPH[weather.condition] || '';
+    const range = Number.isFinite(weather.temp_min_c) && Number.isFinite(weather.temp_max_c)
+      ? `${weather.temp_min_c}–${weather.temp_max_c}°C`
+      : Number.isFinite(weather.temp_c) ? `${weather.temp_c}°C` : '';
+    const cond = weather.label || WEATHER_EN[weather.condition] || '';
+    return [glyph, weather.city || weather.display_name || '', cond, range].filter(Boolean).join(' ');
+  }
+
+  function formatWeatherCompact(weather) {
+    if (!weather) return '';
+    if (Number.isFinite(weather.temp_min_c) && Number.isFinite(weather.temp_max_c)) {
+      return `${weather.temp_min_c}–${weather.temp_max_c}°C`;
+    }
+    return Number.isFinite(weather.temp_c) ? `${weather.temp_c}°C` : '';
+  }
+
+  function paperStatsText(paper) {
+    const reads = paper.read_count ?? (paper.reads?.filter((r) => r.kind === 'fetch').length ?? 0);
+    const searches = paper.search_count ?? (paper.reads?.filter((r) => r.kind === 'search').length ?? 0);
+    const agents = paper.agent_count ?? (paper.reads?.filter((r) => r.kind === 'agent').length ?? 0);
+    const parts = [];
+    if (reads > 0) parts.push(`${companionName} 翻了 ${reads} 篇`);
+    if (searches > 0) parts.push(`搜了 ${searches} 次`);
+    if (agents > 0) parts.push(`派了 ${agents} 次助手`);
+    return parts.length ? parts.join(' · ') : '只扫了报面';
+  }
+
+  function sheetOffsetY(idx) {
+    if (activeIndex !== null) return idx === activeIndex ? SHEET_PULL_Y : SHEET_TUCKED_Y;
+    const base = SHEET_REST_Y[idx] ?? -20;
+    return base - (peekIndex === idx ? SHEET_PEEK_BOOST : 0);
+  }
+
+  function selectSheet(idx) {
+    peekIndex = null;
+    activeIndex = activeIndex === idx ? null : idx;
+    if (activeIndex !== null) squeezeCounter += 1;
+    renderFolder();
+  }
+
+  function openModal(date) {
+    modalDate = date;
+    renderModal();
+  }
+
+  function closeModal() {
+    modalDate = null;
+    renderModal();
+  }
+
+  function renderFolder() {
+    const recent = papers.slice(0, 3);
+    const count = recent.length;
+    const latest = recent[0] || null;
+    const headroom = count === 0 ? 104 : activeIndex !== null ? 220 : 78;
+
+    const stage = el('ul', {
+      className: 'pf-stage',
+      style: { height: headroom + 'px' },
+      'aria-label': '最近三期晨报',
+      onPointerleave: () => { if (peekIndex !== null) { peekIndex = null; updateSheetPositions(); } },
+    });
+
+    recent.forEach((paper, idx) => {
+      const isActive = idx === activeIndex;
+      const parts = parseDateParts(paper.issue_date);
+      const readAny = ((paper.read_count ?? 0) + (paper.search_count ?? 0) + (paper.agent_count ?? 0) > 0)
+        || Boolean(paper.items?.some((item) => item.opened));
+      const wxGlyph = paper.weather ? WEATHER_GLYPH[paper.weather.condition] || '' : '';
+
+      const tab = el('button', {
+        type: 'button',
+        className: `pf-index-tab is-tab-${idx}${isActive ? ' is-on' : ''}`,
+        'aria-expanded': String(isActive),
+        onClick: () => selectSheet(idx),
+      },
+        el('i', { className: 'pf-tab-band', 'aria-hidden': 'true' }),
+        el('span', { className: 'pf-tab-date' }, parts ? `${parts.mmdd} ${parts.cnWeek}` : paper.issue_date),
+        wxGlyph && el('span', { className: 'pf-tab-wx', 'aria-hidden': 'true' }, wxGlyph),
+        readAny && el('i', { className: 'pf-tab-dot', title: `${companionName} 翻过这期` }),
+      );
+
+      const headlinesList = el('ul', { className: 'pf-card-headlines' },
+        (paper.items || []).slice(0, 3).map((item) =>
+          el('li', { className: item.opened ? 'is-opened' : '' },
+            el('span', { className: 'pf-hl-dot', 'aria-hidden': 'true' }),
+            el('span', { className: 'pf-hl-text' }, item.title || ''),
+          )
+        ),
+      );
+
+      const body = el('div', { className: 'pf-sheet-body', ...(isActive ? {} : { inert: true }) },
+        paper.weather && el('div', { className: 'pf-card-weather-line' }, formatWeatherBrief(paper.weather)),
+        headlinesList,
+        el('div', { className: 'pf-card-foot' },
+          el('span', { className: 'pf-card-stat' }, paperStatsText(paper)),
+          el('button', {
+            type: 'button',
+            className: 'pf-open-btn',
+            onClick: (e) => { e.stopPropagation(); openModal(paper.issue_date); },
+          }, el('span', {}, '翻开全文'), el('span', { 'aria-hidden': 'true' }, '›')),
+        ),
+      );
+
+      const sheetPaper = el('div', { className: 'pf-sheet-paper' },
+        el('span', { className: 'pf-sheet-sheen', 'aria-hidden': 'true' }),
+        el('button', {
+          type: 'button',
+          className: 'pf-sheet-head',
+          'aria-expanded': String(isActive),
+          onClick: () => selectSheet(idx),
+        },
+          el('span', { className: 'pf-sheet-mast' },
+            el('span', { className: 'pf-sheet-title' }, 'Morning Press'),
+            el('span', { className: 'pf-sheet-date' }, paper.issue_date || ''),
+          ),
+          el('span', { className: 'pf-sheet-wx' }, formatWeatherCompact(paper.weather)),
+        ),
+        body,
+      );
+
+      const li = el('li', {
+        className: `pf-sheet is-slot-${idx}${isActive ? ' is-active' : ''}${activeIndex !== null && !isActive ? ' is-tucked' : ''}`,
+        'data-slot': idx,
+        style: { zIndex: isActive ? 6 : 4 - idx, transform: `translate3d(0, ${sheetOffsetY(idx)}px, 0)` },
+        onPointermove: (e) => {
+          if (e.pointerType !== 'touch' && activeIndex === null && peekIndex !== idx) {
+            peekIndex = idx;
+            updateSheetPositions();
+          }
+        },
+      }, tab, sheetPaper);
+
+      stage.append(li);
+    });
+
+    const cover = el('div', { className: `pf-cover${squeezeCounter > 0 ? ' is-squeezing' : ''}` },
+      el('span', { className: 'pf-cover-spine', 'aria-hidden': 'true' }),
+      el('span', { className: 'pf-cover-crease', 'aria-hidden': 'true' }),
+      el('div', { className: 'pf-cover-inner' },
+        el('div', { className: 'pf-cover-foot' },
+          el('div', { className: 'pf-label-plate' },
+            el('div', { className: 'pf-brand-script' }, 'Morning Press'),
+            el('div', { className: 'pf-brand-meta' },
+              el('span', {}, '晨报文件夹'),
+              el('span', { 'aria-hidden': 'true' }, '·'),
+              el('span', {}, count > 0 ? `近 ${count} 期${latest?.weather?.city ? ` · ${latest.weather.city}` : ''}` : '每日清晨递报'),
+            ),
+          ),
+          el('div', { className: 'pf-pocket-ops' },
+            count > 0 && el('button', {
+              type: 'button',
+              className: 'pf-pocket-btn is-text',
+              onClick: () => openModal(latest.issue_date),
+            }, el('span', {}, '报架'), el('span', { 'aria-hidden': 'true' }, '›')),
+          ),
+        ),
+      ),
+    );
+
+    const folder = el('div', {
+      className: `press-folder${activeIndex !== null ? ' has-active' : ''}${count === 0 ? ' is-empty' : ''}`,
+    },
+      el('div', { className: 'pf-backboard', 'aria-hidden': 'true' }, el('span', { className: 'pf-back-ear' })),
+      stage,
+      cover,
+    );
+
+    const section = el('section', { className: 'press-folder-section', 'aria-label': '晨报架' },
+      el('header', { className: 'press-folder-head' },
+        el('h2', { className: 'press-folder-h' }, '晨报架', el('span', { className: 'latin' }, 'morning press')),
+        count > 0 && el('button', {
+          type: 'button',
+          className: 'press-folder-head-act',
+          onClick: () => openModal(latest.issue_date),
+        }, '翻看全部'),
+      ),
+      folder,
+    );
+
+    folderMount.replaceChildren(section);
+  }
+
+  function updateSheetPositions() {
+    folderMount.querySelectorAll('.pf-sheet[data-slot]').forEach((node) => {
+      const idx = Number(node.getAttribute('data-slot'));
+      node.style.transform = `translate3d(0, ${sheetOffsetY(idx)}px, 0)`;
+    });
+  }
+
+  function renderModal() {
+    if (!modalDate) {
+      modalMount.replaceChildren();
+      return;
+    }
+    const current = papers.find((p) => p.issue_date === modalDate) || papers[0];
+    if (!current) {
+      modalMount.replaceChildren();
+      return;
+    }
+    const parts = parseDateParts(current.issue_date);
+    const reads = current.reads || [];
+
+    const pills = el('nav', { className: 'papers-dates', 'aria-label': '按日期切换晨报' },
+      papers.map((p) => {
+        const dp = parseDateParts(p.issue_date);
+        const on = p.issue_date === current.issue_date;
+        const activeRead = ((p.read_count ?? 0) + (p.search_count ?? 0) + (p.agent_count ?? 0) > 0)
+          || Boolean(p.items?.some((item) => item.opened));
+        return el('button', {
+          type: 'button',
+          className: `paper-date-pill${on ? ' is-on' : ''}`,
+          'aria-current': on ? 'date' : undefined,
+          onClick: () => openModal(p.issue_date),
+        },
+          el('span', {}, dp ? `${dp.mmdd} ${dp.cnWeek}` : p.issue_date),
+          activeRead && el('i', { className: 'paper-date-dot', 'aria-hidden': 'true' }),
+        );
+      }),
+    );
+
+    const weatherBar = current.weather && el('div', { className: 'bs-weather-bar' },
+      el('span', { className: 'bs-wx-glyph', 'aria-hidden': 'true' }, WEATHER_GLYPH[current.weather.condition] || '☁'),
+      el('span', { className: 'bs-wx-city' }, current.weather.city || current.weather.display_name || ''),
+      el('span', {}, current.weather.label || WEATHER_EN[current.weather.condition] || ''),
+      Number.isFinite(current.weather.temp_min_c) && Number.isFinite(current.weather.temp_max_c) &&
+        el('span', { className: 'bs-wx-range' }, `${current.weather.temp_min_c}°C – ${current.weather.temp_max_c}°C`),
+      Number.isFinite(current.weather.temp_c) && el('span', { className: 'bs-wx-now' }, `实况 ${current.weather.temp_c}°C`),
+      Number.isFinite(current.weather.precip_prob_pct) && el('span', { className: 'bs-wx-rain' }, `降水 ${current.weather.precip_prob_pct}%`),
+    );
+
+    const articles = el('ol', { className: 'bs-articles' },
+      (current.items || []).map((item, idx) => {
+        const href = safeHttpUrl(item.url);
+        const reading = current.readings?.find((r) => r.number === idx + 1 && r.note);
+        return el('li', { className: `bs-article${item.opened ? ' is-opened' : ''}` },
+          el('div', { className: 'bs-art-top' },
+            el('span', { className: 'bs-source' }, item.source || ''),
+            item.opened && el('span', { className: 'bs-opened-tag' }, `✦ ${companionName} 翻过这篇`),
+          ),
+          el('h3', { className: 'bs-headline' },
+            href ? el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, item.title || '') : (item.title || ''),
+          ),
+          item.summary && el('p', { className: 'bs-summary' }, item.summary),
+          reading && el('p', { className: 'bs-reading-note' }, '细读笔记：' + reading.note),
+          href && el('div', { className: 'bs-art-foot' },
+            el('a', { className: 'bs-ext-link', href, target: '_blank', rel: 'noopener noreferrer' },
+              new URL(href).hostname.replace(/^www\./, '') + ' ↗'),
+          ),
+        );
+      }),
+    );
+
+    const trailBody = reads.length === 0
+      ? el('p', { className: 'bs-trail-empty' }, `今天 ${companionName} 只扫了报面，没有再顺着链接翻出去。`)
+      : el('ul', { className: 'bs-trail-list' },
+          reads.map((entry) => {
+            const href = entry.kind === 'fetch' ? safeHttpUrl(entry.url) : null;
+            const kindLabel = entry.kind === 'fetch' ? '打开网页' : entry.kind === 'search' ? '搜索网页' : '派出助手';
+            const glyph = entry.kind === 'fetch' ? '✦' : entry.kind === 'search' ? '⌕' : '◇';
+            return el('li', { className: `bs-trail-item is-${entry.kind}` },
+              el('span', { className: 'bs-trail-ico', 'aria-hidden': 'true' }, glyph),
+              el('div', { className: 'bs-trail-body' },
+                el('div', { className: 'bs-trail-head' },
+                  el('span', { className: 'bs-trail-kind' }, kindLabel),
+                  entry.via_agent && el('span', { className: 'bs-via-tag' }, '助手代查'),
+                ),
+                href
+                  ? el('a', { className: 'bs-trail-link', href, target: '_blank', rel: 'noopener noreferrer' }, (entry.host || entry.label || href) + ' ↗')
+                  : el('div', { className: 'bs-trail-title' }, entry.query || entry.label || ''),
+                entry.excerpt && el('p', { className: 'bs-trail-excerpt' }, entry.excerpt),
+              ),
+            );
+          }),
+        );
+
+    const modal = el('div', {
+      className: 'bs-modal-backdrop',
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-label': '晨报详情',
+      onClick: (e) => { if (e.target === e.currentTarget) closeModal(); },
+    },
+      el('div', { className: 'bs-modal-panel' },
+        el('div', { className: 'bs-modal-top' },
+          pills,
+          el('button', { type: 'button', className: 'bs-close-btn', onClick: closeModal, 'aria-label': '合上报纸' }, '×'),
+        ),
+        el('article', { className: 'broadsheet', 'aria-label': '当日晨报' },
+          el('header', { className: 'bs-masthead' },
+            el('div', { className: 'bs-mast-rule', 'aria-hidden': 'true' }),
+            el('div', { className: 'bs-mast-row' },
+              el('div', {},
+                el('div', { className: 'bs-mast-script' }, 'Morning Press'),
+                el('div', { className: 'bs-mast-date' }, current.issue_date + (parts ? ` · ${parts.enWeek}` : '')),
+              ),
+              el('div', { className: 'bs-mast-meta' },
+                el('span', {}, `${(current.items || []).length} 条要闻`),
+                current.meta?.curator === 'model' && el('span', {}, '偏好选稿'),
+              ),
+            ),
+            weatherBar,
+            el('div', { className: 'bs-mast-rule is-double', 'aria-hidden': 'true' }),
+          ),
+          articles,
+        ),
+        el('section', { className: 'bs-trail', 'aria-label': '翻阅轨迹' },
+          el('div', { className: 'bs-trail-summary' }, paperStatsText(current)),
+          trailBody,
+        ),
+      ),
+    );
+
+    modalMount.replaceChildren(modal);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (modalDate) closeModal();
+    else if (activeIndex !== null) { activeIndex = null; renderFolder(); }
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (activeIndex !== null && !modalDate && !folderMount.contains(e.target)) {
+      activeIndex = null;
+      renderFolder();
+    }
+  });
+
+  themeBtn.addEventListener('click', () => {
+    const isDawn = document.documentElement.dataset.theme === 'dawn';
+    if (isDawn) {
+      delete document.documentElement.dataset.theme;
+      themeBtn.textContent = '切换到晨雾';
+    } else {
+      document.documentElement.dataset.theme = 'dawn';
+      themeBtn.textContent = '切换到夜雾';
+    }
+  });
+
+  nameInput.addEventListener('input', () => {
+    companionName = nameInput.value.trim() || 'Ta';
+    renderFolder();
+    if (modalDate) renderModal();
+  });
+
+  jsonPicker.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const incoming = Array.isArray(parsed) ? parsed : [parsed];
+      const valid = incoming.filter((issue) => issue && typeof issue.issue_date === 'string' && Array.isArray(issue.items));
+      if (!valid.length) throw Error('没有找到带 issue_date 和 items 的晨报数据');
+      papers = [...valid, ...papers.filter((p) => !valid.some((v) => v.issue_date === p.issue_date))].slice(0, 6);
+      activeIndex = 0;
+      squeezeCounter += 1;
+      statusEl.textContent = `已把 ${valid[0].issue_date} 的晨报夹进文件夹第一页。`;
+      renderFolder();
+    } catch (err) {
+      statusEl.textContent = '没能读懂这个文件：' + err.message;
+    } finally {
+      jsonPicker.value = '';
+    }
+  });
+
+  renderFolder();
+})();
+</script>
+</body>
+</html>

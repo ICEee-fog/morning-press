@@ -1,0 +1,68 @@
+[
+  {
+    "id": "un-news",
+    "name": "UN News",
+    "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+    "category": "world"
+  },
+  {
+    "id": "global-news",
+    "name": "Global News World",
+    "url": "https://globalnews.ca/world/feed/",
+    "category": "world"
+  },
+  {
+    "id": "nasa",
+    "name": "NASA",
+    "url": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+    "category": "science"
+  },
+  {
+    "id": "quanta",
+    "name": "Quanta Magazine",
+    "url": "https://www.quantamagazine.org/feed/",
+    "category": "science"
+  },
+  {
+    "id": "sciencedaily",
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/rss/top.xml",
+    "category": "science"
+  },
+  {
+    "id": "caltech",
+    "name": "Caltech News",
+    "url": "https://www.caltech.edu/about/news/rss",
+    "category": "science"
+  },
+  {
+    "id": "smithsonian",
+    "name": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/rss/latest_articles/",
+    "category": "culture"
+  },
+  {
+    "id": "mit-ai",
+    "name": "MIT News AI",
+    "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+    "category": "tech"
+  },
+  {
+    "id": "infoq",
+    "name": "InfoQ",
+    "url": "https://feed.infoq.com/",
+    "category": "tech"
+  },
+  {
+    "id": "film-comment",
+    "name": "Film Comment",
+    "url": "https://www.filmcomment.com/feed/",
+    "category": "culture"
+  },
+  {
+    "id": "stereogum",
+    "name": "Stereogum",
+    "url": "https://www.stereogum.com/feed/",
+    "category": "culture"
+  }
+]

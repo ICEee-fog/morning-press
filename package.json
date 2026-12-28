@@ -1,0 +1,18 @@
+{
+  "name": "morning-press",
+  "version": "0.2.1",
+  "private": true,
+  "description": "A warm morning newspaper for your AI companion — public feeds, optional weather & small-model curation, and an archival folder UI.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": "./index.mjs",
+  "scripts": {
+    "start": "node cli.mjs",
+    "test": "node --test test/*.test.mjs",
+    "probe": "node cli.mjs probe"
+  },
+  "license": "MIT",
+  "author": "Morning Press contributors"
+}
